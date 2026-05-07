@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ai_for_jobs
+      POSTGRES_PASSWORD: ai_for_jobs_password
+      POSTGRES_DB: ai_for_jobs
+    ports:
+      - "5432:5432"
+    volumes:
+      - ai_for_jobs_pg:/var/lib/postgresql/data
+
+volumes:
+  ai_for_jobs_pg:
+
